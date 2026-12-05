@@ -75,7 +75,7 @@ const PERFILES = {
   gerencia: { n: "Área que trata los datos", ico: "equipo", d: "Analiza los casos de sus ámbitos en su sede y propone la respuesta. Sólo ve los casos en su etapa de análisis." }
 };
 const USUARIOS_CANAL = [
-  { id: "u1", perfil: "solicitante", nom: "Carolina Andrea Muñoz Pérez", run: runFicticio(16482337), cargo: "Titular de los datos" },
+  { id: "u1", perfil: "solicitante", nom: "Carolina Andrea Muñoz Pérez", run: runPrueba(1), cargo: "Titular de los datos" },
   { id: "dpo", perfil: "delegado", sede: "Oficina Central", cargo: "Nivel nacional" }   // una sola cuenta, para todas las sedes
 ];
 /* Una Unidad Jurídica, un Director y un Área que trata los datos por sede (Oficina Central y cada región). Cuentas de prueba, sin nombres de personas. */
@@ -118,10 +118,10 @@ const CALIDAD = { titular: "Titular de los datos", representante: "Representante
 /* ---------- Casos ficticios (fecha simulada: lunes 11-01-2027) ---------- */
 const NOMBRES = ["Javiera Soto Rivas", "Felipe Araya Morales", "Rosa Contreras León", "Tomás Sepúlveda Vera", "Elena Díaz Bravo", "Héctor Pinto Lagos", "Sofía Torres Garrido", "Diego Fuentes Lara", "Patricia Vidal Cáceres", "Luis Molina Reyes", "Francisca Navarro Gómez", "Jorge Espinoza Toro", "Camila Ortiz Vargas", "Matías Castro Peña"];
 function nuevoCaso(o) {
-  return Object.assign({ via: "web", sede: "Oficina Central", calidad: "titular", derechos: ["acceso"], detalle: "", medio: "correo", correo: "correo@ejemplo.cl", etapa: "recepcion", desde: o.ingreso, identidad: false, ambito: null, prorroga: null, ant: null, bloq: null, decision: null, propuesta: "", firma: null, cierre: null, reclamo: null, bit: [] }, o);
+  return Object.assign({ via: "web", sede: "Oficina Central", calidad: "titular", derechos: ["acceso"], detalle: "", medio: "correo", correo: "correo@ejemplo.invalid", etapa: "recepcion", desde: o.ingreso, identidad: false, ambito: null, prorroga: null, ant: null, bloq: null, decision: null, propuesta: "", firma: null, cierre: null, reclamo: null, bit: [] }, o);
 }
 let n0 = 0;
-const T = (num, ingreso, o) => { const i = n0++; return nuevoCaso(Object.assign({ num, ingreso, tit: { nom: NOMBRES[i % NOMBRES.length], run: runFicticio(9100000 + i * 731177) } }, o)); };
+const T = (num, ingreso, o) => { const i = n0++; return nuevoCaso(Object.assign({ num, ingreso, tit: { nom: NOMBRES[i % NOMBRES.length], run: runPrueba(2 + (i % NOMBRES.length) % 8) } }, o)); };
 const CASOS = [
   T("DP-2026-000101", "2026-12-02", { etapa: "cerrado", identidad: true, ambito: "personal", desde: "2026-12-28", detalle: "Antecedentes de mi hoja de vida funcionaria entre 2015 y 2019.", cierre: { f: "2026-12-28", res: "Acogida", medio: "correo" }, tit: { nom: USUARIOS[0].nom, run: USUARIOS[0].run } }),
   T("DP-2026-000102", "2026-12-03", { via: "fisica", folio: "OP-OC-4410", derechos: ["rectificacion"], etapa: "cerrado", identidad: true, ambito: "personal", desde: "2027-01-04", detalle: "Corregir mi domicilio registrado.", medio: "carta", cierre: { f: "2027-01-04", res: "Acogida", medio: "carta", cesion: "Se comunicó la rectificación a los destinatarios" } }),
@@ -133,7 +133,7 @@ const CASOS = [
   T("DP-2026-000108", "2026-12-21", { derechos: ["rectificacion", "bloqueo"], etapa: "analisis", identidad: true, ambito: "personal", desde: "2026-12-28", bloq: { pide: "2026-12-21", res: "Acogido", f: "2026-12-22", fund: "Mi nombre mal escrito me impide un trámite." }, detalle: "Mi nombre figura mal escrito en un certificado." }),
   T("DP-2026-000109", "2026-12-22", { via: "fisica", folio: "OP-VAL-0094", sede: "Dirección Regional Valparaíso", etapa: "recepcion", desde: "2026-12-22", detalle: "Acceso a los datos de mi permiso de corta.", medio: "carta" }),
   T("DP-2026-000110", "2026-12-28", { derechos: ["portabilidad"], etapa: "derivacion", identidad: true, desde: "2027-01-05", detalle: "Copia de mis datos de un trámite en línea en formato CSV." }),
-  T("DP-2026-000111", "2026-12-29", { via: "fisica", folio: "OP-OC-4502", etapa: "respuesta", identidad: true, ambito: "personal", desde: "2027-01-08", decision: "Acoge", propuesta: "Se entregan los datos solicitados.", firma: { f: "2027-01-08", doc: "Carta Oficial N° 18 (ficticia)", por: "u7" }, detalle: "Datos de mis licencias médicas registradas.", medio: "retiro", retiro: "Oficina Central" }),
+  T("DP-2026-000111", "2026-12-29", { via: "fisica", folio: "OP-OC-4502", etapa: "respuesta", identidad: true, ambito: "personal", desde: "2027-01-08", decision: "Acoge", propuesta: "Se entregan los datos solicitados.", firma: { f: "2027-01-08", doc: "Carta Oficial N° 18 (ficticia)", por: "dir0" }, detalle: "Datos de mis licencias médicas registradas.", medio: "retiro", retiro: "Oficina Central" }),
   T("DP-2026-000112", "2026-12-30", { via: "fisica", folio: "OP-BIO-0225", sede: "Dirección Regional Biobío", etapa: "firma", identidad: true, ambito: "personal", desde: "2027-01-08", decision: "Rechaza", propuesta: "Los datos no constan en las bases de CONAF.", detalle: "Datos de un contrato a honorarios de 2010." }),
   T("DP-2027-000001", "2027-01-04", { etapa: "admisibilidad", identidad: true, desde: "2027-01-05", ant: { pide: "2027-01-05", que: "Indique el año aproximado y la oficina donde realizó el trámite." }, detalle: "Datos de un trámite que hice en una oficina.", tit: { nom: USUARIOS[0].nom, run: USUARIOS[0].run } }),
   T("DP-2027-000002", "2027-01-06", { via: "fisica", folio: "OP-BIO-0231", sede: "Dirección Regional Biobío", derechos: ["supresion"], etapa: "admisibilidad", identidad: true, desde: "2027-01-07", detalle: "Eliminar mi correo de una lista de difusión." }),

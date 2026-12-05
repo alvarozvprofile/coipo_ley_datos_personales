@@ -92,7 +92,7 @@ with sync_playwright() as p:
         pg.get_by_role("button", name="Continuar →").click()
         ok("Seleccione la región" in pg.locator("#faltan").inner_text(), f"{nombre}: el correo exige la región del domicilio")
         pg.locator("input[name=medio][value=retiro]").check()
-        pg.fill("#s-mail", "persona@ejemplo.cl")
+        pg.fill("#s-mail", "persona@ejemplo.invalid")
         pg.select_option("#s-ret", "Dirección Regional Biobío")
         pg.get_by_role("button", name="Continuar →").click()
         pg.locator("#s-decl").check()
@@ -208,7 +208,8 @@ with sync_playwright() as p:
         r = 11 - s % 11
         return "0" if r == 11 else "K" if r == 10 else str(r)
     runs = re.findall(r"\b(\d{1,2}\.?\d{3}\.?\d{3})-([\dkK])\b", textos)
-    ok(all(dv(a.replace(".", "")) != b.upper() for a, b in runs), f"barrido: {len(runs)} RUN escritos, todos con dígito verificador inválido")
+    prueba = {str(k) * 8 for k in range(1, 10)}   # los nueve RUN de prueba de Clave Única (DATOS_DE_PRUEBA.md de la fábrica)
+    ok(runs != [] and all(a.replace(".", "") in prueba and dv(a.replace(".", "")) == b.upper() for a, b in runs), f"barrido: {len(runs)} RUN escritos, todos de prueba de Clave Única")
     ok(not re.search(r"[\w.+-]+@conaf\.cl", textos, re.I), "barrido: sin correos @conaf.cl")
     ok(errores == [], "sin errores de consola" + ("" if not errores else ": " + " | ".join(errores[:3])))
     nav.close()

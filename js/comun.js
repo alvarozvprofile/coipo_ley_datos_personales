@@ -29,11 +29,11 @@ function habilesEntre(a, b) { // días hábiles desde a (exclusive) hasta b (inc
   return k;
 }
 
-/* ---------- RUN ficticio: dígito verificador inválido a propósito ---------- */
+/* ---------- RUN de prueba: los nueve de Clave Única, 11.111.111-1 a 99.999.999-9 (docs/DATOS_DE_PRUEBA.md de la fábrica) ---------- */
 function dvValido(n) { let s = 0, m = 2; for (const c of String(n).split("").reverse()) { s += +c * m; m = m === 7 ? 2 : m + 1; } const r = 11 - (s % 11); return r === 11 ? "0" : r === 10 ? "K" : String(r); }
-function runFicticio(n) {
-  const v = dvValido(n), orden = "0123456789K", malo = orden[(orden.indexOf(v) + 3) % 11];
-  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "-" + malo;
+function runPrueba(k) {
+  const n = String(k).repeat(8);
+  return n.replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "-" + dvValido(n);
 }
 const runMascara = r => r ? r.replace(/^(\d{1,2})\.(\d{3})\.(\d{3})/, "$1.•••.•••") : "—";
 

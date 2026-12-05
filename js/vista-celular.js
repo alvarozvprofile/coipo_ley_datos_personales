@@ -15,7 +15,7 @@
 .vc-tel{background:#111;border-radius:44px;padding:14px;box-shadow:0 20px 60px rgba(0,0,0,.5);transform-origin:top center}\
 .vc-tel iframe{display:block;width:390px;height:844px;border:0;border-radius:32px;background:#fff}";
   var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
-  function url(){return location.href.split("#")[0].split("?")[0]+"?vista=celular"+(location.hash||"")}
+  function url(){var q=new URLSearchParams(location.search);q.set("vista","celular");return location.pathname+"?"+q+(location.hash||"")}
   function abrir(){
     var ov=document.createElement("div");ov.className="vc-ov";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Vista celular de la maqueta");
     ov.innerHTML='<div class="vc-bar"><span>Vista celular · 390 × 844 px</span><button type="button" data-vc="recargar">Recargar</button><button type="button" data-vc="cerrar">Cerrar (Esc)</button></div><div class="vc-tel"><iframe title="Maqueta en vista celular"></iframe></div>';

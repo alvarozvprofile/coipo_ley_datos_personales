@@ -7,7 +7,7 @@ Información y Análisis (UIA), línea de Gobernanza de Datos.
 
 **Versiones:**
 
-- **Publicada (v4.4, rama `main`):** [abrir la maqueta publicada](https://alvarozvjac.github.io/coipo_ley_datos_personales/)
+- **Publicada (v4.4, rama `main`):** [abrir la maqueta publicada](https://alvarozvprofile.github.io/coipo_ley_datos_personales/)
 
 > Demostración no operacional. Personas, RUN, casos y responsables son ficticios; los RUN
 > tienen dígito verificador inválido a propósito. Fecha simulada: lunes 11-01-2027. Nada se

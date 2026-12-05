@@ -322,6 +322,15 @@
   color-scheme: dark;
 }
 
+/* Y el color de lo que el navegador dibuja solo: casillas, botones de opción, barras
+   de rango y de progreso. Sin esto salen en el azul del sistema, que es lo que delata
+   una pantalla armada y no diseñada (prompts/08-oficio-de-interfaz.md). El token cambia
+   con el tema, y en los tres da 3:1 o más contra la superficie. Mejora progresiva
+   (UI-21): donde no existe, el control queda con el color del navegador. */
+:root {
+  accent-color: var(--verde-institucional);
+}
+
 /* Cajas que miden lo que dicen. Sin esto un `width: 100%` con relleno desborda su
    contenedor y aparece el scroll horizontal de UI-20. Lo agregaban a mano nueve
    repositorios de la flota, cada uno en un sitio distinto (2026-10-24). */
@@ -381,13 +390,21 @@ body {
 }
 
 /* ── El anillo de foco, una sola vez ─────────────────────────────────────────
-   Va aquí y no en cada componente. Se declara ANTES que cualquier otro estilo de
-   foco para que un componente pueda especializarlo, nunca sustituirlo por nada.
-   `outline: 0` sin reemplazo es un defecto de accesibilidad, no una decisión de
-   estilo. UI-10. */
+   Va aquí y no en cada componente: un componente puede especializarlo, nunca
+   sustituirlo por nada. `outline: 0` sin reemplazo es un defecto de accesibilidad,
+   no una decisión de estilo. UI-10. */
 :focus-visible {
   outline: var(--foco-ancho) solid var(--foco-color);
   outline-offset: var(--foco-separacion);
+}
+
+/* El radio que redondea el anillo de lo que NO tiene radio propio (un enlace suelto),
+   con especificidad cero (`:where`). Hasta el 2026-11-24 iba en la regla de arriba, y
+   esta hoja se carga DESPUÉS de las de los componentes (`main.tsx` importa `App` antes
+   que los estilos): con la misma especificidad que `.boton`, ganaba, y un botón pasaba
+   de 8 a 4 px de radio al recibir el foco del teclado. Medido en Chromium; lo encontró
+   un ejercicio de `prompts/08-oficio-de-interfaz.md` de la fábrica. */
+:where(:focus-visible) {
   border-radius: var(--r-s);
 }
 
@@ -401,9 +418,13 @@ body {
    el JS se cortocircuitó, su valor de reposo se queda fijo, y un elemento puede
    quedar al 12% de opacidad PARA SIEMPRE. Es accesibilidad funcional. */
 @media (prefers-reduced-motion: reduce) {
+  /* `::backdrop` va nombrado: `*` no alcanza al velo de un `<dialog>`, y hasta el
+     2026-11-24 ese velo seguía animándose con el movimiento reducido encendido (medido
+     en Chromium: 0,35 s de transición y 2 s de animación vivos). */
   *,
   *::before,
-  *::after {
+  *::after,
+  ::backdrop {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;

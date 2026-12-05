@@ -24,7 +24,7 @@ function vPagina() {
 /* ---------- Clave Única (simulada) ---------- */
 function pedirClaveUnica(luego) {
   if (SESION.cu) return luego();
-  cajon("Clave Única", "Simulación", `<p>En producción, este botón lleva a Clave Única del Estado y vuelve con su RUN y su nombre verificados. CONAF hoy no cuenta con la integración: es una condición para operar el formulario web ${porDefinir("Informática")}.</p>
+  cajon("Clave Única", "Simulación", `<p>En producción, este botón lleva a Clave Única del Estado y vuelve con su RUN y su nombre verificados. CONAF ya opera Clave Única en la Oficina Virtual; falta integrar este canal, una condición para operar el formulario web ${porDefinir("Informática")}.</p>
     <dl class="ficha"><dt>RUN</dt><dd class="mono">${esc(SESION.run)}</dd><dt>Nombre</dt><dd>${esc(SESION.nom)}</dd></dl>
     <div class="acciones"><button class="boton grande" type="button" id="cu-ok">${ico("candado")}Autorizar (simulado)</button></div>`);
   $("#cu-ok").onclick = () => { SESION.cu = true; cerrarCapa(); tostada("Identidad verificada con Clave Única (simulado)"); luego(); };
@@ -52,7 +52,7 @@ function paso1() {
     <fieldset><legend>Identificación</legend>
     ${SESION.cu ? `<div class="estado-linea">${chip("Verificado con Clave Única (simulado)", "c-disp", "✓")}<span class="mono">${esc(SESION.run)}</span><span>${esc(SESION.nom)}</span></div>` : `<p>Para continuar, identifíquese con su Clave Única.</p><div><button class="boton" type="button" id="sol-cu">${ico("candado")}Ingresar con Clave Única</button></div>`}</fieldset>
     ${SOL.calidad !== "titular" ? `<fieldset><legend>${SOL.calidad === "representante" ? "Titular representado" : "Titular fallecido"}</legend><div class="campos">
-      <div class="campo"><label for="o-run">RUN del titular *</label><input type="text" id="o-run" class="mono" value="${esc(SOL.otro.run)}" placeholder="12.345.678-9" maxlength="12"></div>
+      <div class="campo"><label for="o-run">RUN del titular *</label><input type="text" id="o-run" class="mono" value="${esc(SOL.otro.run)}" placeholder="11.111.111-1" maxlength="12"></div>
       <div class="campo"><label for="o-nom">Nombre del titular *</label><input type="text" id="o-nom" value="${esc(SOL.otro.nom)}"></div>
       <div class="campo ancho"><label class="adj"><input type="checkbox" id="o-poder" ${SOL.poder ? "checked" : ""}> ${SOL.calidad === "representante" ? "Adjunto el poder notarial" : "Adjunto el documento que acredita la calidad de heredero"} * <span class="tenue peq">(simulado: no se sube ningún archivo)</span></label></div></div></fieldset>` : ""}`;
 }
@@ -70,7 +70,7 @@ function paso3() {
   return `<fieldset><legend>¿Cómo quiere recibir la respuesta?</legend><div class="lista-opciones">
     ${radio("medio", "correo", SOL.medio, MEDIOS.correo, "")}${radio("medio", "carta", SOL.medio, MEDIOS.carta, "")}${radio("medio", "retiro", SOL.medio, MEDIOS.retiro, "Oficina Central o una dirección regional.")}</div></fieldset>
     <fieldset><legend>Datos de contacto</legend><div class="campos">
-    <div class="campo ancho"><label for="s-mail">Correo electrónico *</label><input type="text" id="s-mail" inputmode="email" autocomplete="email" value="${esc(SOL.correo)}" placeholder="nombre@ejemplo.cl"><span class="ayuda">Aquí llega el acuse de recibo con el número de caso.</span></div>
+    <div class="campo ancho"><label for="s-mail">Correo electrónico *</label><input type="text" id="s-mail" inputmode="email" autocomplete="email" value="${esc(SOL.correo)}" placeholder="nombre@ejemplo.invalid"><span class="ayuda">Aquí llega el acuse de recibo con el número de caso.</span></div>
     ${SOL.medio !== "retiro" ? `<div class="campo"><label for="s-reg">Región *</label><select id="s-reg">${regiones}</select><span class="ayuda">Su región define la dirección regional que atiende la solicitud.</span></div>` : ""}
     ${SOL.medio === "carta" ? `<div class="campo"><label for="s-prov">Provincia *</label><select id="s-prov" ${SOL.region ? "" : "disabled"}><option value="">${SOL.region ? "Seleccione" : "Seleccione región primero"}</option>${SOL.region ? TERRITORIO.find(r => r.r === SOL.region).p.map(p => `<option ${SOL.prov === p[0] ? "selected" : ""}>${p[0]}</option>`).join("") : ""}</select></div>
       <div class="campo"><label for="s-com">Comuna *</label><select id="s-com" ${SOL.prov ? "" : "disabled"}><option value="">${SOL.prov ? "Seleccione" : "Seleccione provincia primero"}</option>${SOL.prov ? TERRITORIO.find(r => r.r === SOL.region).p.find(p => p[0] === SOL.prov)[1].map(c => `<option ${SOL.comuna === c ? "selected" : ""}>${c}</option>`).join("") : ""}</select></div>
@@ -129,7 +129,7 @@ function enviarSolicitud() {
   const ders = Object.keys(SOL.der);
   const c = nuevoCaso({ num: nuevoNumero(), ingreso: HOY, desde: HOY, via: "web", sede: SOL.medio === "retiro" ? SOL.retiro : "Dirección Regional " + SOL.region, calidad: SOL.calidad, derechos: ders, detalle: SOL.detalle, medio: SOL.medio, retiro: SOL.retiro, correo: SOL.correo,
     tit: SOL.calidad === "titular" ? { nom: SESION.nom, run: SESION.run } : { nom: SOL.otro.nom, run: SOL.otro.run }, rep: SOL.calidad === "titular" ? null : { nom: SESION.nom, run: SESION.run }, bloq: SOL.der.bloqueo ? { pide: HOY, res: null, fund: SOL.fundBloq } : null, identidad: true });
-  c.bit.push({ f: HOY, u: "Sistema", a: "Ingreso por formulario web con Clave Única (simulada) · acuse enviado a " + c.correo });
+  c.bit.push({ f: HOY, u: "Sistema", a: "Ingreso por formulario web con Clave Única (simulada) · acuse enviado al correo registrado" });
   CASOS.push(c); BIT.unshift({ f: HOY, u: "Sistema", caso: c.num, a: "Ingreso por formulario web" });
   ULTIMO = c; SOL = null; ir("acuse");
 }
@@ -137,7 +137,7 @@ function vAcuse() {
   const c = ULTIMO; if (!c) return vPagina();
   return `<section class="acuse panel"><div class="cuerpo"><span class="app-ico grande" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span>
     <h1>Solicitud recibida</h1><p class="tenue">Número de caso</p><p class="acuse-num mono">${c.num}</p>
-    <p>Recibida el ${fLarga(c.ingreso)}. Enviamos una copia íntegra a <b>${esc(c.correo)}</b> (simulado).</p></div></section>
+    <p>Recibida el ${fLarga(c.ingreso)}. Enviamos a <b>${esc(c.correo)}</b> un acuse con el número de caso, la fecha y los plazos (simulado). El acuse no incluye su RUN ni el detalle de la solicitud.</p></div></section>
     <section class="panel"><header><h2>Qué ocurre ahora</h2>${chip("Art. 11 · Ley N° 21.719", "c-disp", "✓")}</header><div class="cuerpo"><ul class="plazos">
     <li>CONAF registra su solicitud y resuelve si procede.</li><li>El área que trata sus datos analiza lo pedido y prepara la respuesta.</li>
     <li>Recibirá la respuesta por ${MEDIOS[c.medio].toLowerCase()} a más tardar el <b>${fF(venceLegal(c))}</b>.</li>

@@ -24,7 +24,7 @@ function entrar(id) {
   tostada(SESION.perfil === "solicitante" ? "Sitio público de conaf.cl (simulado)" : "Sesión de prueba: " + PERFILES[SESION.perfil].n + " · " + SESION.cargo);
   ir("inicio");
 }
-function salir() { SESION = null; cerrarCapa(); document.body.classList.add("sin-sesion"); $("#login").hidden = false; $("#vista").innerHTML = ""; try { history.replaceState(null, "", location.pathname); } catch (e) { } window.scrollTo(0, 0); }
+function salir() { SESION = null; cerrarCapa(); document.body.classList.add("sin-sesion"); $("#login").hidden = false; $("#vista").innerHTML = ""; try { const q = new URLSearchParams(location.search); q.delete("u"); history.replaceState(null, "", location.pathname + (q.size ? "?" + q : "")); } catch (e) { } window.scrollTo(0, 0); }
 
 function pintarBarra() {
   const p = PERFILES[SESION.perfil], ini = p.n.split(" ").filter(Boolean);
@@ -34,7 +34,7 @@ function pintarBarra() {
 function ir(v) {
   const g = VISTAS[grupo()];
   vista = g[v] ? v : "inicio";
-  try { history.replaceState(null, "", "#" + vista); } catch (e) { }
+  try { const q = new URLSearchParams(location.search); q.set("u", SESION.id); history.replaceState(null, "", location.pathname + "?" + q + "#" + vista); } catch (e) { }
   render(); try { window.scrollTo(0, 0); } catch (e) { }
   $("#vista").focus({ preventScroll: true });
 }
@@ -53,3 +53,10 @@ $("#app-home").addEventListener("keydown", e => { if (e.key === "Enter" || e.key
 $("#f-hoy").textContent = fLarga(HOY);
 pintarLogin();
 $("#login").hidden = false;
+/* Enlace directo ?u=<id>#<vista>: abre una vista sin pasar por el ingreso (para el comparador del porte, prompts/06 de la fábrica). */
+(() => {
+  const id = new URLSearchParams(location.search).get("u"), v = location.hash.slice(1);
+  if (!id || !U[id]) return;
+  entrar(id);
+  if (v && v !== "inicio" && v !== "acuse") ir(v);
+})();

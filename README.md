@@ -8,12 +8,25 @@ Información y Análisis (UIA), línea de Gobernanza de Datos.
 **Versión publicada:** la v5, en la rama `main`, con los cambios de la reunión del
 18-11-2026 y de los correos del 19-11-2026: [abrir la maqueta publicada](https://alvarozvprofile.github.io/coipo_ley_datos_personales/).
 
-> Demostración no operacional. Personas, RUN, casos y responsables son ficticios; los RUN
-> tienen dígito verificador inválido a propósito. Fecha simulada: lunes 11-01-2027. Nada se
-> envía a un servidor. El ingreso con Clave Única está simulado: CONAF hoy no cuenta con la
-> integración.
+> Demostración no operacional. Personas, casos y responsables son ficticios; los RUN son
+> los nueve de prueba de Clave Única (11.111.111-1 a 99.999.999-9) y los correos terminan en
+> `.invalid`, como pide `docs/DATOS_DE_PRUEBA.md` de la fábrica. Fecha simulada: lunes
+> 11-01-2027. Nada se envía a un servidor. El ingreso con Clave Única está simulado: CONAF ya
+> la opera en la Oficina Virtual (`capacidades/clave-unica/` de la fábrica), pero este canal
+> todavía no está integrado.
 
 **Vista celular:** en computador, el botón flotante «Vista celular», abajo a la izquierda muestra la maqueta dentro de un marco de teléfono de 390 × 844 px, para presentarla sin abrir las herramientas del navegador. Se cierra con «Cerrar» o Esc. En un teléfono real el botón no aparece.
+
+## Versión 5.1
+
+Correcciones tras contrastar la maqueta con `coipo_master_produccion` (commit `6a41dd5`, 05-12-2026). No cambian el flujo:
+
+- **Datos de prueba.** Los RUN son los nueve de prueba de Clave Única, y los correos terminan en `.invalid` (`docs/DATOS_DE_PRUEBA.md` de la fábrica).
+- **Clave Única.** La maqueta ya no dice que CONAF no tenga la integración: la opera en la Oficina Virtual, y lo que falta es integrar este canal (`capacidades/clave-unica/ARQUITECTURA.md`).
+- **Acuse sin datos personales.** El acuse lleva número de caso, fecha y plazos, sin RUN ni detalle, como en `capacidades/correo/`. La bitácora ya no guarda el correo del titular ni el texto de la causal (`capacidades/auditoria/`: el registro de auditoría no lleva datos personales).
+- **Firmante del caso DP-2026-000111.** Apuntaba a un usuario que ya no existía (`u7`); ahora lo firma el Director de Oficina Central.
+- **Enlace directo** `?u=<id>#<vista>` (por ejemplo `?u=fis0#casos`), para que el comparador del porte (`prompts/06-portar-una-maqueta.md`) pueda abrir cada vista sin pasar por el ingreso.
+- **Interfaz.** `interfaz.css` y `Boton.css` al día con la fábrica, `:hover` sólo con puntero fino también en `con012.css`, y el nombre de la aplicación en el encabezado es un `<button>` en vez de un `div` con `role="link"`.
 
 ## Versión 5
 
@@ -73,7 +86,7 @@ por perfil y capturas reales de la maqueta. Se regenera con `manual/capturar.py`
 - Alertas al delegado: el panel muestra los plazos; falta decidir si además se le avisa por correo.
 - La maqueta asume que el Título IV (arts. 20 a 23) se aplica a CONAF, institución autónoma del Estado según la Ley N° 18.348. Fiscalía debe validar ese supuesto (pregunta A1). El SERNAFOR (Ley N° 21.744) es servicio público descentralizado y quedaría sujeto al Título IV al entrar en funcionamiento.
 - Plazo para aportar antecedentes: la ley no lo fija (la maqueta propone 5 días hábiles).
-- Canal disponible desde el 01-12-2026 mientras no exista la integración con Clave Única.
+- Canal disponible desde el 01-12-2026 mientras este canal no esté integrado con Clave Única (CONAF ya la opera en la Oficina Virtual).
 - Ámbitos de datos (de ejemplo hasta cargar el catálogo); origen del catálogo de comunas, que trae nombres mal escritos.
 
 ## Pruebas
@@ -81,6 +94,7 @@ por perfil y capturas reales de la maqueta. Se regenera con `manual/capturar.py`
 ```bash
 python -X utf8 pruebas/probar_v5.py           # 57 comprobaciones: Unidad Jurídica fusionada, delegado y art. 14 ter a) a f)
 python -X utf8 pruebas/probar_v4.py           # 65 comprobaciones del canal, escritorio y teléfono
+python -X utf8 pruebas/probar_v51.py          # 12 comprobaciones de la v5.1: enlace directo, firmante y encabezado
 ```
 
 Requiere `playwright` para Python con Chromium. Las capturas quedan en `pruebas/capturas/`
@@ -95,7 +109,7 @@ y `probar_v43.py`, de la v4.3 y la v4.4, sale con la v5.
 - `js/`: `comun.js`, `datos.js`, `casos.js`, `publico.js`, `interno.js`, `admin.js`, `app.js` y `territorio.js`.
 - `img/`: banner de la Secretaría de Asuntos Institucionales generado por la semilla.
 - `manual/`: manual en PDF, su fuente HTML y los scripts de capturas e impresión.
-- `pruebas/`: pruebas con Playwright (`probar_v5.py`, `probar_v4.py`).
+- `pruebas/`: pruebas con Playwright (`probar_v5.py`, `probar_v4.py`, `probar_v51.py`).
 
 Norma de referencia: Ley N° 21.719 (vigencia 01-12-2026) y el procedimiento institucional V1
 de atención de solicitudes de derechos.

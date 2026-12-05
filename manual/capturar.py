@@ -65,7 +65,7 @@ with sync_playwright() as p:
     pg.evaluate("document.activeElement.blur(); scrollTo(0, 0)")
     foto(pg, "05-paso2")
     pg.get_by_role("button", name="Continuar →").click()
-    pg.fill("#s-mail", "persona@ejemplo.cl")
+    pg.fill("#s-mail", "persona@ejemplo.invalid")
     pg.locator("#s-reg").select_option(index=1)  # región del domicilio (define la dirección regional)
     pg.evaluate("document.activeElement.blur(); scrollTo(0, 0)")
     foto(pg, "06-paso3")

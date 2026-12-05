@@ -54,9 +54,14 @@
 }
 
 /* 2 · HOVER. Oscurece la superficie sin mover el botón: un botón que se
-   desplaza al pasar por encima hace fallar el clic de quien tiene temblor. */
-.boton:hover:not(:disabled):not([aria-busy='true']) {
-  background: color-mix(in srgb, var(--verde-institucional) 88%, #000);
+   desplaza al pasar por encima hace fallar el clic de quien tiene temblor.
+   Sólo donde hay un puntero que pueda posarse: en una pantalla táctil `:hover` se
+   enciende con el toque y se queda pegado hasta tocar otra cosa, y el botón parece
+   seguir apretado (prompts/08-oficio-de-interfaz.md, «Hover sólo donde existe»). */
+@media (hover: hover) and (pointer: fine) {
+  .boton:hover:not(:disabled):not([aria-busy='true']) {
+    background: color-mix(in srgb, var(--verde-institucional) 88%, #000);
+  }
 }
 
 /* 3 · FOCUS-VISIBLE — deliberadamente AUSENTE.
@@ -125,9 +130,11 @@
   border-color: var(--borde-control);
 }
 
-.boton.secundario:hover:not(:disabled):not([aria-busy='true']) {
-  background: color-mix(in srgb, var(--verde-institucional) 8%, transparent);
-  border-color: var(--verde-institucional);
+@media (hover: hover) and (pointer: fine) {
+  .boton.secundario:hover:not(:disabled):not([aria-busy='true']) {
+    background: color-mix(in srgb, var(--verde-institucional) 8%, transparent);
+    border-color: var(--verde-institucional);
+  }
 }
 
 .boton.secundario:disabled {
